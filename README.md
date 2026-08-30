@@ -45,13 +45,6 @@ python3 -m http.server 8000
 
 Any static file server works (`npx serve`, VS Code's Live Server, etc.) — the app itself needs no build/compile step, so refreshing the browser after an edit is enough.
 
-## Deploying to GitHub Pages
-
-1. Push this folder to a GitHub repository (all files at the repo root, or inside a `/docs` folder — either works).
-2. In the repository, go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to "Deploy from a branch".
-4. Choose your branch (e.g. `main`) and the folder (`/` root or `/docs`), then **Save**.
-5. GitHub will publish the site at `https://<your-username>.github.io/<repo-name>/`. This can take a minute or two on the first deploy.
 
 ### Notes specific to GitHub Pages
 
