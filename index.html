@@ -16,60 +16,121 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=VT323&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=VT323&family=Inter:wght@400;500;600;700;800&display=swap" />
 </head>
 <body data-theme="classic">
+  <!-- ICON SPRITE (stroke icons, Lucide-style, ISC) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-logo" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="11" rx="2.5"/><path d="M6 9V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V9"/><path d="M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16.5h8"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-jump" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 0 1 0 8H6V4h8a4 4 0 0 1 0 8"/></symbol>
+      <symbol id="i-italic" viewBox="0 0 24 24"><path d="M19 4h-9M14 20H5M15 4 9 20"/></symbol>
+      <symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></symbol>
+      <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6M4 12h16"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
+      <symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 6H3M15 12H3M17 18H3"/></symbol>
+      <symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 6H3M17 12H7M19 18H5"/></symbol>
+      <symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 6H3M21 12H9M21 18H7"/></symbol>
+      <symbol id="i-align-justify" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></symbol>
+      <symbol id="i-outdent" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4M21 12H11M21 6H11M21 18H11"/></symbol>
+      <symbol id="i-indent" viewBox="0 0 24 24"><path d="m3 8 4 4-4 4M21 12H11M21 6H11M21 18H11"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+      <symbol id="i-markdown" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15V9l3 3 3-3v6M15 12l2.5 3 2.5-3M17.5 9v6"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    </defs>
+  </svg>
+
   <!-- Splash -->
   <div class="splash" id="splash">
     <div class="splash-content">
-      <div class="splash-logo">⌨</div>
+      <div class="splash-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
       <div class="splash-title">Typewriter Web</div>
       <div class="splash-loader"></div>
     </div>
   </div>
 
   <div class="app-container" id="app">
-    <button class="header-expand-btn" id="headerExpandBtn" title="Show header">▼</button>
+    <button class="header-expand-btn" id="headerExpandBtn" title="Show header"><svg class="i" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
     <!-- TOP BAR -->
     <header class="top-bar">
       <div class="top-bar-left">
-        <button class="icon-btn" id="docListBtn" title="Toggle document list">≡</button>
+        <button class="icon-btn" id="docListBtn" title="Toggle document list"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
         <div class="brand">
-          <span class="brand-icon">⌨</span>
+          <span class="brand-icon"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
           <span class="brand-name">Typewriter</span>
         </div>
         <div class="page-nav" id="pageNavTop">
-          <button class="page-nav-btn" id="pagePrevBtn" title="Previous page (Ctrl+↑)">‹</button>
+          <button class="page-nav-btn" id="pagePrevBtn" title="Previous page (Ctrl+↑)"><svg class="i" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
           <input class="page-nav-input" id="pageJumpInput" type="number" min="1" value="1" />
           <span class="page-nav-sep">/</span>
           <span class="page-nav-total" id="pageTotal">1</span>
-          <button class="page-nav-btn" id="pageNextBtn" title="Next page (Ctrl+↓)">›</button>
+          <button class="page-nav-btn" id="pageNextBtn" title="Next page (Ctrl+↓)"><svg class="i" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
           <span class="page-nav-pct" id="pageProgressText">0%</span>
-          <button class="page-nav-btn" id="pageJumpBtn" title="Jump to page">⤴</button>
+          <button class="page-nav-btn" id="pageJumpBtn" title="Jump to page"><svg class="i" aria-hidden="true"><use href="#i-jump"/></svg></button>
         </div>
       </div>
       <div class="doc-tabs-container">
         <div class="doc-tabs" id="docTabs"></div>
       </div>
       <div class="top-bar-right">
-        <button class="icon-btn" id="newDocBtn" title="New document (Ctrl+N)">✚</button>
-        <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
-        <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)">↷</button>
-        <button class="icon-btn" id="statsBtn" title="Toggle stats panel">📊</button>
-        <button class="icon-btn" id="exportBtn" title="Export (Ctrl+E)">💾</button>
-        <button class="icon-btn" id="hideHeaderBtn" title="Hide header">▲</button>
-        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
-        <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+        <button class="icon-btn" id="newDocBtn" title="New document (Ctrl+N)"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button>
+        <button class="icon-btn" id="statsBtn" title="Toggle stats panel"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></button>
+        <button class="icon-btn" id="exportBtn" title="Export (Ctrl+E)"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></button>
+        <button class="icon-btn" id="hideHeaderBtn" title="Hide header"><svg class="i" aria-hidden="true"><use href="#i-chev-up"/></svg></button>
+        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen"><svg class="i" aria-hidden="true"><use href="#i-maximize"/></svg></button>
+        <button class="icon-btn" id="settingsBtn" title="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
       </div>
     </header>
 
     <!-- FORMATTING TOOLBAR -->
     <div class="format-toolbar" id="formatToolbar">
       <div class="fmt-group">
-        <button class="fmt-btn" id="fmtBold" title="Bold (Ctrl+B)" data-tag="bold"><b>B</b></button>
-        <button class="fmt-btn" id="fmtItalic" title="Italic (Ctrl+I)" data-tag="italic"><i>I</i></button>
-        <button class="fmt-btn" id="fmtUnderline" title="Underline (Ctrl+U)" data-tag="underline"><u>U</u></button>
-        <button class="fmt-btn" id="fmtStrike" title="Strikethrough"><s>S</s></button>
+        <button class="fmt-btn" id="fmtBold" title="Bold (Ctrl+B)" data-tag="bold"><svg class="i" aria-hidden="true"><use href="#i-bold"/></svg></button>
+        <button class="fmt-btn" id="fmtItalic" title="Italic (Ctrl+I)" data-tag="italic"><svg class="i" aria-hidden="true"><use href="#i-italic"/></svg></button>
+        <button class="fmt-btn" id="fmtUnderline" title="Underline (Ctrl+U)" data-tag="underline"><svg class="i" aria-hidden="true"><use href="#i-underline"/></svg></button>
+        <button class="fmt-btn" id="fmtStrike" title="Strikethrough"><svg class="i" aria-hidden="true"><use href="#i-strike"/></svg></button>
       </div>
       <div class="fmt-divider"></div>
       <div class="fmt-group">
@@ -77,28 +138,28 @@
         <button class="fmt-btn" id="fmtH2" title="Heading 2 (Alt+2)">H2</button>
         <button class="fmt-btn" id="fmtH3" title="Heading 3 (Alt+3)">H3</button>
         <button class="fmt-btn" id="fmtP" title="Paragraph (Alt+0)">P</button>
-        <button class="fmt-btn" id="fmtQuote" title="Blockquote">❝</button>
+        <button class="fmt-btn" id="fmtQuote" title="Blockquote"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg></button>
       </div>
       <div class="fmt-divider"></div>
       <div class="fmt-group">
-        <button class="fmt-btn fmt-icon" id="fmtAlignLeft" title="Align left">⬅</button>
-        <button class="fmt-btn fmt-icon" id="fmtAlignCenter" title="Align center">⬌</button>
-        <button class="fmt-btn fmt-icon" id="fmtAlignRight" title="Align right">➡</button>
-        <button class="fmt-btn fmt-icon" id="fmtAlignJustify" title="Justify">☰</button>
+        <button class="fmt-btn fmt-icon" id="fmtAlignLeft" title="Align left"><svg class="i" aria-hidden="true"><use href="#i-align-left"/></svg></button>
+        <button class="fmt-btn fmt-icon" id="fmtAlignCenter" title="Align center"><svg class="i" aria-hidden="true"><use href="#i-align-center"/></svg></button>
+        <button class="fmt-btn fmt-icon" id="fmtAlignRight" title="Align right"><svg class="i" aria-hidden="true"><use href="#i-align-right"/></svg></button>
+        <button class="fmt-btn fmt-icon" id="fmtAlignJustify" title="Justify"><svg class="i" aria-hidden="true"><use href="#i-align-justify"/></svg></button>
       </div>
       <div class="fmt-divider"></div>
       <div class="fmt-group">
-        <button class="fmt-btn" id="fmtBullet" title="Bullet list">•</button>
-        <button class="fmt-btn" id="fmtNumbered" title="Numbered list">1.</button>
-        <button class="fmt-btn" id="fmtOutdent" title="Outdent">⇤</button>
-        <button class="fmt-btn" id="fmtIndent" title="Indent">⇥</button>
+        <button class="fmt-btn" id="fmtBullet" title="Bullet list"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button>
+        <button class="fmt-btn" id="fmtNumbered" title="Numbered list"><svg class="i" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+        <button class="fmt-btn" id="fmtOutdent" title="Outdent"><svg class="i" aria-hidden="true"><use href="#i-outdent"/></svg></button>
+        <button class="fmt-btn" id="fmtIndent" title="Indent"><svg class="i" aria-hidden="true"><use href="#i-indent"/></svg></button>
       </div>
       <div class="fmt-divider"></div>
       <div class="fmt-group">
-        <button class="fmt-btn" id="fmtLink" title="Insert link (Ctrl+K)">🔗</button>
-        <button class="fmt-btn" id="fmtImage" title="Insert image">🖼</button>
-        <button class="fmt-btn" id="fmtTable" title="Insert table">⊞</button>
-        <button class="fmt-btn" id="fmtClear" title="Clear formatting">⊘</button>
+        <button class="fmt-btn" id="fmtLink" title="Insert link (Ctrl+K)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></button>
+        <button class="fmt-btn" id="fmtImage" title="Insert image"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></button>
+        <button class="fmt-btn" id="fmtTable" title="Insert table"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg></button>
+        <button class="fmt-btn" id="fmtClear" title="Clear formatting"><svg class="i" aria-hidden="true"><use href="#i-eraser"/></svg></button>
       </div>
     </div>
 
@@ -106,12 +167,12 @@
       <!-- LEFT PANEL — Documents (collapsed by default) -->
       <aside class="side-panel side-panel-left collapsed" id="panelLeftCollapse">
         <div class="side-panel-header">
-          <button class="side-panel-close" id="panelLeftToggle" title="Hide documents">›</button>
+          <button class="side-panel-close" id="panelLeftToggle" title="Hide documents"><svg class="i" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
           <h3>Documents</h3>
           <span class="sidebar-count" id="docCount">0</span>
         </div>
         <div class="side-panel-body">
-          <button class="btn btn-primary btn-full" id="newDocSidebarBtn">+ New Document</button>
+          <button class="btn btn-primary btn-full" id="newDocSidebarBtn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New Document</button>
           <div class="doc-list" id="docList" style="margin-top:12px;border:none;max-height:none;"></div>
         </div>
       </aside>
@@ -128,7 +189,7 @@
       <aside class="side-panel side-panel-right collapsed" id="panelRightCollapse">
         <div class="side-panel-header">
           <h3>Session Stats</h3>
-          <button class="side-panel-close" id="panelRightToggle" title="Hide stats panel">‹</button>
+          <button class="side-panel-close" id="panelRightToggle" title="Hide stats panel"><svg class="i" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
         </div>
         <div class="side-panel-body">
           <div class="stat-card">
@@ -173,7 +234,7 @@
       </div>
       <div class="status-right">
         <span class="status-pill" title="Current page"><span id="statusPageInfo">1 of 1</span></span>
-        <span class="status-version">v<span id="appVersion">1.4.0</span></span>
+        <span class="status-version">v<span id="appVersion">1.5.0</span></span>
       </div>
     </footer>
 
@@ -181,11 +242,11 @@
     <aside class="settings-panel" id="settingsPanel">
       <div class="panel-header">
         <h3>Settings</h3>
-        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings">✕</button>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="panel-body">
         <div class="settings-section">
-          <h4>🎨 Appearance</h4>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg> Appearance</h4>
           <div class="setting-row"><label>Theme</label><div class="theme-grid" id="themeGrid"></div></div>
           <div class="setting-row"><label>Font</label><select id="fontSelectS" class="setting-select"></select></div>
           <div class="setting-row"><label>Font Size <span class="setting-value" id="fontSizeValue">18px</span></label><input type="range" id="fontSizeSlider" min="12" max="32" value="18" /></div>
@@ -193,15 +254,15 @@
           <div class="setting-row"><label>Paper Width <span class="setting-value" id="pageWidthValue">800px</span></label><input type="range" id="pageWidthSlider" min="500" max="1100" step="10" value="800" /></div>
         </div>
         <div class="settings-section">
-          <h4>🔊 Audio</h4>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-volume"/></svg> Audio</h4>
           <div class="setting-row"><label>Sound Type</label><select id="soundSelectS" class="setting-select"></select></div>
           <div class="setting-row"><label>Volume <span class="setting-value" id="volumeValue">40%</span></label><input type="range" id="volumeSliderS" min="0" max="100" value="40" /></div>
           <div class="setting-row"><label>Bell at Margin</label><label class="switch"><input type="checkbox" id="bellToggle" checked /><span class="switch-slider"></span></label></div>
           <div class="setting-row"><label>Carriage Return Sound</label><label class="switch"><input type="checkbox" id="carriageToggle" checked /><span class="switch-slider"></span></label></div>
-          <div class="setting-row"><label>Test Sound</label><button class="btn btn-secondary btn-sm" id="testSoundBtn">▶ Test</button></div>
+          <div class="setting-row"><label>Test Sound</label><button class="btn btn-secondary btn-sm" id="testSoundBtn"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Test</button></div>
         </div>
         <div class="settings-section">
-          <h4>⌨ Typewriter</h4>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> Typewriter</h4>
           <div class="setting-row"><label>Strike Animation</label><label class="switch"><input type="checkbox" id="strikeAnimToggle" /><span class="switch-slider"></span></label></div>
           <div class="setting-row"><label>Chars per Line <span class="setting-value" id="cplValue">80</span></label><input type="range" id="cplInput" min="40" max="120" value="80" /></div>
           <div class="setting-row"><label>Page Background</label><select id="pageBgSelect" class="setting-select">
@@ -212,26 +273,26 @@
           </select></div>
         </div>
         <div class="settings-section">
-          <h4>📝 Writing</h4>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg> Writing</h4>
           <div class="setting-row"><label>Daily Word Goal</label><div style="display:flex;gap:8px;"><input type="number" id="goalInput" min="0" value="500" class="setting-input-inline" /><button class="btn btn-secondary btn-sm" id="setGoalBtn">Set</button></div></div>
           <div class="setting-row"><label>Auto Save</label><label class="switch"><input type="checkbox" id="autoSaveToggle" checked /><span class="switch-slider"></span></label></div>
           <div class="setting-row"><label>Auto Save Interval <span class="setting-value" id="autoSaveValue">10s</span></label><input type="range" id="autoSaveInterval" min="5" max="120" value="10" /></div>
         </div>
         <div class="settings-section">
-          <h4>💾 Data</h4>
-          <div class="setting-row"><button class="btn btn-secondary btn-full" id="exportAllBtn">📦 Export All (JSON)</button></div>
-          <div class="setting-row"><button class="btn btn-secondary btn-full" id="importBtn">📥 Import (JSON)</button></div>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-database"/></svg> Data</h4>
+          <div class="setting-row"><button class="btn btn-secondary btn-full" id="exportAllBtn"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg> Export All (JSON)</button></div>
+          <div class="setting-row"><button class="btn btn-secondary btn-full" id="importBtn"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Import (JSON)</button></div>
           <input type="file" id="importFile" accept=".json" style="display:none;" />
-          <div class="setting-row"><button class="btn btn-secondary btn-full" id="exportPlainBtn">📄 Export All (TXT)</button></div>
-          <div class="setting-row"><button class="btn btn-danger btn-full" id="clearAllBtn">🗑 Clear All Documents</button></div>
-          <div class="setting-row"><button class="btn btn-secondary btn-full" id="resetSettingsBtn">↺ Reset All Settings</button></div>
+          <div class="setting-row"><button class="btn btn-secondary btn-full" id="exportPlainBtn"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> Export All (TXT)</button></div>
+          <div class="setting-row"><button class="btn btn-danger btn-full" id="clearAllBtn"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> Clear All Documents</button></div>
+          <div class="setting-row"><button class="btn btn-secondary btn-full" id="resetSettingsBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg> Reset All Settings</button></div>
         </div>
         <div class="settings-section settings-about">
-          <h4>ℹ About</h4>
+          <h4><svg class="i" aria-hidden="true"><use href="#i-info"/></svg> About</h4>
           <div class="about-block">
-            <div class="about-logo">⌨</div>
+            <div class="about-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
             <div class="about-name">Typewriter Web</div>
-            <div class="about-version">Version <span id="appVersionS">1.4.0</span></div>
+            <div class="about-version">Version <span id="appVersionS">1.5.0</span></div>
             <div class="about-dev">Developed by <strong>Tasmon Islam</strong></div>
             <div class="about-email"><a href="mailto:tasmon@outlook.com">tasmon@outlook.com</a></div>
             <div class="about-desc">A modern typewriter-themed PWA with rich text, images, tables, and real pagination. 100% private.</div>
@@ -239,7 +300,7 @@
           </div>
         </div>
         <div class="settings-section">
-          <button class="btn btn-secondary btn-full" id="helpBtn">❓ Help &amp; Instructions</button>
+          <button class="btn btn-secondary btn-full" id="helpBtn"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg> Help &amp; Instructions</button>
         </div>
       </div>
     </aside>
@@ -249,8 +310,8 @@
       <div class="modal-backdrop" id="helpBackdrop"></div>
       <div class="modal-content" style="max-width:560px;">
         <div class="modal-header">
-          <h3>❓ Help &amp; Instructions</h3>
-          <button class="icon-btn" id="closeHelpBtn" aria-label="Close">✕</button>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-help"/></svg> Help &amp; Instructions</h3>
+          <button class="icon-btn" id="closeHelpBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body help-body">
           <section class="help-section">
@@ -259,7 +320,7 @@
           </section>
           <section class="help-section">
             <h4>Formatting</h4>
-            <p>Select text and use the toolbar below the header for bold, italic, underline, strikethrough, headings, alignment, and lists. Click the 🖼 icon to insert an image or the ⊞ icon to insert a table.</p>
+            <p>Select text and use the toolbar below the header for bold, italic, underline, strikethrough, headings, alignment, and lists. Click the image icon to insert an image or the table icon to insert a table.</p>
           </section>
           <section class="help-section">
             <h4>Images</h4>
@@ -271,7 +332,7 @@
           </section>
           <section class="help-section">
             <h4>Focus Mode</h4>
-            <p>Press <kbd>Ctrl+.</kbd> to enter Focus Mode, which tucks away the side panels and hides the header/toolbar when you're not moving the mouse. Move the mouse to bring them back briefly, or use the ▲ button to hide the header manually and the ▼ tab to bring it back.</p>
+            <p>Press <kbd>Ctrl+.</kbd> to enter Focus Mode, which tucks away the side panels and hides the header/toolbar when you're not moving the mouse. Move the mouse to bring them back briefly, or use the chevron-up button to hide the header manually and the small tab at the top to bring it back.</p>
           </section>
           <section class="help-section">
             <h4>Exporting</h4>
@@ -312,53 +373,53 @@
       <div class="modal-content">
         <div class="modal-header">
           <h3 id="exportTitle">Export Document</h3>
-          <button class="icon-btn" id="closeExportBtn" aria-label="Close">✕</button>
+          <button class="icon-btn" id="closeExportBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body">
           <button class="export-option" id="exportDocxBtn">
-            <span class="export-option-icon">📄</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Word Document (.docx)</div>
               <div class="export-option-desc">Opens in Microsoft Word, Google Docs, LibreOffice</div>
             </div>
           </button>
           <button class="export-option" id="exportHtmlBtn">
-            <span class="export-option-icon">🌐</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">HTML (.html)</div>
               <div class="export-option-desc">Standalone web page with styling</div>
             </div>
           </button>
           <button class="export-option" id="exportMdBtn">
-            <span class="export-option-icon">📝</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-markdown"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Markdown (.md)</div>
               <div class="export-option-desc">Plain text Markdown</div>
             </div>
           </button>
           <button class="export-option" id="exportTxtBtn">
-            <span class="export-option-icon">📃</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Plain Text (.txt)</div>
               <div class="export-option-desc">Just the text, no formatting</div>
             </div>
           </button>
           <button class="export-option" id="copyTextBtn">
-            <span class="export-option-icon">📋</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Copy to Clipboard</div>
               <div class="export-option-desc">Copy text to use elsewhere</div>
             </div>
           </button>
           <button class="export-option" id="printDocBtn">
-            <span class="export-option-icon">🖨</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Print / PDF</div>
               <div class="export-option-desc">Print or save as PDF</div>
             </div>
           </button>
           <button class="export-option" id="shareDocBtn">
-            <span class="export-option-icon">🔗</span>
+            <span class="export-option-icon"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></span>
             <div class="export-option-info">
               <div class="export-option-title">Share</div>
               <div class="export-option-desc">Share document text</div>
@@ -373,8 +434,8 @@
       <div class="modal-backdrop" id="goalBackdrop"></div>
       <div class="modal-content modal-content-sm">
         <div class="modal-header">
-          <h3>🎯 Set Daily Goal</h3>
-          <button class="icon-btn" id="closeGoalBtn" aria-label="Close">✕</button>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Set Daily Goal</h3>
+          <button class="icon-btn" id="closeGoalBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body modal-body-center">
           <p>How many words do you want to write today?</p>
@@ -399,8 +460,8 @@
       <div class="modal-backdrop" id="cropBackdrop"></div>
       <div class="modal-content" style="max-width:640px;">
         <div class="modal-header">
-          <h3>✂ Crop Image</h3>
-          <button class="icon-btn" id="closeCropBtn" aria-label="Close">✕</button>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-crop"/></svg> Crop Image</h3>
+          <button class="icon-btn" id="closeCropBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body modal-body-center">
           <div class="crop-stage" id="cropStage">
@@ -421,7 +482,7 @@
       <div class="modal-content modal-content-sm">
         <div class="modal-header">
           <h3 id="confirmTitle">Confirm</h3>
-          <button class="icon-btn" id="confirmCloseBtn" aria-label="Close">✕</button>
+          <button class="icon-btn" id="confirmCloseBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body"><p id="confirmMessage">Are you sure?</p></div>
         <div class="modal-footer">
@@ -436,8 +497,8 @@
       <div class="modal-backdrop" id="tableBackdrop"></div>
       <div class="modal-content modal-content-sm">
         <div class="modal-header">
-          <h3>⊞ Insert Table</h3>
-          <button class="icon-btn" id="tableCancelBtn" aria-label="Close">✕</button>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-table"/></svg> Insert Table</h3>
+          <button class="icon-btn" id="tableCancelBtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="modal-body modal-body-center">
           <p>Click to choose table size</p>

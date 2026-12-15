@@ -2,7 +2,7 @@
 
 A typewriter-themed Progressive Web App for distraction-free writing — rich text formatting, images, tables, real pagination, and Word/PDF/Markdown export. 100% client-side: no accounts, no server, no tracking.
 
-![Version](https://img.shields.io/badge/Version-1.4.0-brown)
+![Version](https://img.shields.io/badge/Version-1.5.0-brown)
 ![PWA](https://img.shields.io/badge/PWA-installable-success)
 ![Privacy](https://img.shields.io/badge/privacy-zero%20tracking-blue)
 
@@ -28,10 +28,13 @@ A typewriter-themed Progressive Web App for distraction-free writing — rich te
 ├── sw.js            # Service worker (offline caching)
 ├── manifest.json     # PWA manifest
 ├── icon.png          # App icon (512×512, used for all manifest sizes)
+├── electron/main.js  # Desktop app shell (Electron)
+├── package.json      # Desktop build config (electron-builder)
+├── .github/workflows/release.yml  # Builds desktop apps on version tags
 └── README.md
 ```
 
-There is no build step and no dependencies — it's plain HTML/CSS/JS that runs directly in a browser.
+The web app has no build step and no dependencies — it's plain HTML/CSS/JS that runs directly in a browser. The desktop wrapper is optional and only needed for the native apps.
 
 ## Local development
 
@@ -56,6 +59,37 @@ Any static file server works (`npx serve`, VS Code's Live Server, etc.) — the 
 ## Deploying elsewhere
 
 Since this is a static site, it can be hosted anywhere that serves static files: Netlify, Vercel, Cloudflare Pages, an S3 bucket, or your own web server. Just upload all files at the same directory level (don't separate `index.html` from `app.js`/`style.css`/`sw.js`/`manifest.json`/`icon.png` — they reference each other with relative paths) and serve over HTTPS if you want installable/offline PWA support.
+
+## Desktop apps (Windows, macOS, Linux)
+
+Typewriter is also packaged as a native desktop app with [Electron](https://www.electronjs.org/). Download the latest build from the [Releases page](https://github.com/tasmon/Typewriter/releases):
+
+| Platform | File |
+|---|---|
+| Windows | `Typewriter-x.y.z-win-setup-x64.exe` (installer, also `arm64`) or `Typewriter-x.y.z-win-portable.exe` |
+| macOS | `Typewriter-x.y.z-mac-arm64.dmg` (Apple Silicon) or `-mac-x64.dmg` (Intel) |
+| Linux | `Typewriter-x.y.z-linux-x86_64.AppImage` or `.deb` |
+
+The builds are not code-signed, so Windows SmartScreen may warn on first launch (More info → Run anyway), and on macOS you may need to right-click the app → Open the first time.
+
+### Building locally
+
+```bash
+npm install
+npm start          # run the desktop app
+npm run dist       # build installers for your current OS into dist/
+```
+
+### Publishing a release
+
+Releases are built by GitHub Actions (`.github/workflows/release.yml`). Push a version tag and the workflow builds all three platforms and attaches them to a new GitHub Release:
+
+```bash
+git tag v1.5.0
+git push origin v1.5.0
+```
+
+The app version is taken from the tag. You can also run the workflow manually from the Actions tab to get the builds as downloadable artifacts without creating a release.
 
 ## Browser support
 

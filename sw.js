@@ -1,5 +1,5 @@
-/* Typewriter Web Service Worker v1.4.0 */
-const CACHE_NAME = 'typewriter-web-v1.4.0';
+/* Typewriter Web Service Worker v1.5.0 */
+const CACHE_NAME = 'typewriter-web-v1.5.0';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js',
   './manifest.json', './icon.png'

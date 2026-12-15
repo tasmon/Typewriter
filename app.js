@@ -8,7 +8,7 @@
 'use strict';
 
 const CONFIG = {
-  version: '1.4.0',
+  version: '1.5.0',
   appName: 'Typewriter Web',
   developer: 'Tasmon Islam',
   email: 'tasmon@outlook.com'
@@ -20,6 +20,16 @@ const CONFIG = {
 const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
 
+// Build an inline SVG icon that references the sprite in index.html
+function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'i'); svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(NS, 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.appendChild(use);
+  return svg;
+}
 function el(tag, attrs = {}, ...children) {
   const e = document.createElement(tag);
   Object.entries(attrs || {}).forEach(([k, v]) => {
@@ -1583,7 +1593,7 @@ class UI {
       const isActive = doc.id === docs.currentId;
       const t = el('div', { class: 'doc-tab' + (isActive ? ' active' : ''), 'data-id': doc.id });
       t.append(el('span', { class: 'doc-tab-name', title: doc.title }, doc.title||'Untitled'),
-               el('span', { class: 'doc-tab-close', title: 'Close' }, '×'));
+               el('span', { class: 'doc-tab-close', title: 'Close' }, icon('x')));
       c.appendChild(t);
     });
   }
@@ -1596,8 +1606,8 @@ class UI {
       info.append(el('div', { class: 'doc-item-title', title: doc.title }, doc.title||'Untitled'),
                   el('div', { class: 'doc-item-meta' }, `${doc.wordCount} words · ${formatDate(doc.modified)}`));
       const actions = el('div', { class: 'doc-item-actions' });
-      actions.append(el('button', { class: 'doc-item-action', title: 'Rename' }, '✎'),
-                     el('button', { class: 'doc-item-action', title: 'Delete' }, '🗑'));
+      actions.append(el('button', { class: 'doc-item-action', title: 'Rename' }, icon('pencil')),
+                     el('button', { class: 'doc-item-action', title: 'Delete' }, icon('trash')));
       item.append(info, actions); l.appendChild(item);
     });
   }
