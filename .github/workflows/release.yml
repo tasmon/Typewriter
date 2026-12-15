@@ -1,30 +1,68 @@
 name: Build desktop apps
 
-# Two ways to publish a release with Windows, macOS and Linux builds:
-#  1. Push a tag like v1.5.0 (git push origin v1.5.0).
-#  2. Actions tab -> "Build desktop apps" -> Run workflow, and type a tag
-#     such as v1.5.0. The tag is created on the commit you run it from.
-# Running it by hand with the tag box left empty only builds the apps
-# and attaches them to the run as artifacts (no release).
+# Automatic releases
+# ------------------
+# The app version lives in app.js (CONFIG.version). On every push to main
+# this workflow reads it, and if there is no tag for it yet (e.g. v1.6.0)
+# it builds the Windows, macOS and Linux apps, creates the tag and
+# publishes a GitHub Release. Pushes that don't change the version are
+# skipped, so ordinary commits don't trigger builds.
+#
+# To ship an update: change the version in app.js (and the cache name in
+# sw.js), push to main, done.
+#
+# "Run workflow" in the Actions tab does the same check; if the version
+# was already released it just builds the apps as downloadable artifacts.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Release tag to publish, e.g. v1.5.0 (leave empty to only build)'
-        required: false
-        default: ''
 
 permissions:
   contents: write
 
-env:
-  # Tag from the manual-run box, or from the pushed tag. Empty = build only.
-  RELEASE_TAG: ${{ github.event.inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      released: ${{ steps.v.outputs.released }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version and check for an existing release
+        id: v
+        shell: bash
+        run: |
+          VERSION=$(sed -nE "s/^[[:space:]]*version:[[:space:]]*'([0-9]+\.[0-9]+\.[0-9]+[^']*)'.*/\1/p" app.js | head -1)
+          if [ -z "$VERSION" ]; then
+            echo "::error file=app.js::Could not find version: 'x.y.z' in app.js"
+            exit 1
+          fi
+          TAG="v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            RELEASED=true
+            echo "::notice::$TAG is already released; nothing new to publish."
+          else
+            RELEASED=false
+            echo "::notice::$TAG is new; building and publishing it."
+          fi
+          if ! grep -q "v$VERSION'" sw.js; then
+            echo "::warning file=sw.js::sw.js CACHE_NAME does not mention v$VERSION. Update it so web visitors get the new files."
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "released=$RELEASED" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: version
+    # New version, or someone pressed "Run workflow".
+    if: needs.version.outputs.released == 'false' || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
@@ -37,10 +75,9 @@ jobs:
         with:
           node-version: 20
 
-      - name: Sync app version with tag
-        if: env.RELEASE_TAG != ''
+      - name: Use the app.js version for the desktop build
         shell: bash
-        run: npm version "${RELEASE_TAG#v}" --no-git-tag-version --allow-same-version
+        run: npm version "${{ needs.version.outputs.version }}" --no-git-tag-version --allow-same-version
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -64,8 +101,8 @@ jobs:
             dist/*.deb
 
   release:
-    needs: build
-    if: github.event.inputs.tag != '' || startsWith(github.ref, 'refs/tags/')
+    needs: [version, build]
+    if: needs.version.outputs.released == 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -73,11 +110,12 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - uses: softprops/action-gh-release@v2
+      - name: Create tag and publish release
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          # If the tag doesn't exist yet, create it on the commit that was built.
+          tag_name: ${{ needs.version.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: Typewriter ${{ env.RELEASE_TAG }}
+          name: Typewriter ${{ needs.version.outputs.tag }}
           generate_release_notes: true
+          make_latest: 'true'
           files: artifacts/*
