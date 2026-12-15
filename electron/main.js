@@ -1,4 +1,4 @@
-// Electron shell for Typewriter Web.
+// Electron shell for Typewriter (desktop build of Typewriter Web).
 // Loads the same static app the PWA uses, in a native window.
 const { app, BrowserWindow, Menu, shell } = require('electron');
 const path = require('path');

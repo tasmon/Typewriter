@@ -685,6 +685,42 @@ button, input, select, textarea { font-family: inherit; }
 .about-email { font-size: 13px; margin-bottom: 14px; }
 .about-email a, .about-desc a { color: var(--accent-fg); text-decoration: none; font-weight: 600; }
 .about-email a:hover, .about-desc a:hover { text-decoration: underline; }
+/* Web vs desktop (Electron) — html.is-desktop is set in index.html */
+.desktop-only { display: none !important; }
+.is-desktop .desktop-only { display: block !important; }
+.is-desktop .web-only { display: none !important; }
+
+/* Desktop downloads + GitHub link in About */
+.about-downloads { margin: 18px 0 4px; text-align: left; }
+.about-sub { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); margin-bottom: 8px; }
+.dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dl-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 12px 6px 10px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--input-bg);
+  color: var(--text-strong); text-decoration: none;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.dl-btn .i { width: 22px; height: 22px; margin-bottom: 3px; color: var(--accent-fg); }
+.dl-btn:hover { border-color: var(--accent-ring); background: var(--hover); transform: translateY(-1px); }
+.dl-btn.recommended { border-color: var(--accent); background: var(--accent-soft); }
+.dl-name { font-size: 13px; font-weight: 700; }
+.dl-meta { font-size: 11px; color: var(--text-dim); }
+.dl-more { margin-top: 8px; font-size: 11.5px; color: var(--text-dim); text-align: center; line-height: 1.7; }
+.dl-more a { color: var(--accent-fg); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.dl-more a:hover { text-decoration: underline; }
+/* Phones/tablets: replace download buttons with "open on your computer" */
+.dl-mobile { display: none; }
+.is-mobile .dl-mobile {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  padding: 16px 14px; border-radius: var(--radius);
+  border: 1px dashed var(--border-strong); background: var(--input-bg);
+}
+.is-mobile .dl-mobile > .i { width: 28px; height: 28px; color: var(--accent-fg); }
+.is-mobile .dl-mobile p { font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.is-mobile .dl-grid, .is-mobile .dl-more { display: none; }
+.about-github { margin-top: 14px; justify-content: center !important; text-decoration: none; }
+.is-desktop .about-desc.desktop-only { margin-top: 12px; }
 .about-desc { font-size: 12.5px; color: var(--text-dim); line-height: 1.55; padding: 0 6px; margin-top: 8px; }
 
 /* NOTIFICATIONS (toasts) */

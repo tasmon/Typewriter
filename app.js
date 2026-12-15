@@ -7,9 +7,12 @@
 
 'use strict';
 
+// True inside the Electron desktop app (see electron/main.js).
+const IS_DESKTOP = /\bElectron\//.test(navigator.userAgent);
+
 const CONFIG = {
-  version: '1.5.0',
-  appName: 'Typewriter Web',
+  version: '1.6.0',
+  appName: IS_DESKTOP ? 'Typewriter' : 'Typewriter Web',
   developer: 'Tasmon Islam',
   email: 'tasmon@outlook.com'
 };
@@ -353,8 +356,8 @@ class DocumentStore {
       }
     } catch (e) {}
     if (this.docs.length === 0) {
-      this.create('Welcome to Typewriter Web',
-        '<h1>Welcome to Typewriter Web</h1><p>This is a distraction-free writing space with <strong>rich text editing</strong>, images, tables, and more. All your work is saved locally in your browser — nothing leaves this device.</p><p>You can use the toolbar above to format text, add images, or insert tables. Use Ctrl+1/2/3 for headings, Ctrl+B for bold, Ctrl+I for italic.</p><p>Try the Focus mode with <em>Ctrl+.</em> for a clean writing environment.</p>');
+      this.create(`Welcome to ${CONFIG.appName}`,
+        `<h1>Welcome to ${CONFIG.appName}</h1>` + '<p>This is a distraction-free writing space with <strong>rich text editing</strong>, images, tables, and more. All your work is saved locally in your browser — nothing leaves this device.</p><p>You can use the toolbar above to format text, add images, or insert tables. Use Ctrl+1/2/3 for headings, Ctrl+B for bold, Ctrl+I for italic.</p><p>Try the Focus mode with <em>Ctrl+.</em> for a clean writing environment.</p>');
     } else if (!this.docs.find(d => d.id === this.currentId)) {
       this.currentId = this.docs[0].id;
     }
@@ -1761,7 +1764,22 @@ class UI {
     const ms = Math.max(5, settings.get('autoSaveInterval')) * 1000;
     this._autoSaveInterval = setInterval(() => { if (settings.get('autoSave') && docs.docs.length > 0) docs.save(); }, ms);
   }
-  updateAppInfo() { const $av = $('#appVersion'); if ($av) $av.textContent = CONFIG.version; const $avs = $('#appVersionS'); if ($avs) $avs.textContent = CONFIG.version; }
+  updateAppInfo() {
+    const $av = $('#appVersion'); if ($av) $av.textContent = CONFIG.version;
+    const $avs = $('#appVersionS'); if ($avs) $avs.textContent = CONFIG.version;
+    // Highlight the desktop download that matches the visitor's OS.
+    const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
+    const os = /win/.test(ua) ? 'windows' : /mac|iphone|ipad/.test(ua) ? 'mac' : /linux|x11/.test(ua) && !/android/.test(navigator.userAgent.toLowerCase()) ? 'linux' : '';
+    if (os) document.querySelector(`.dl-btn[data-os="${os}"]`)?.classList.add('recommended');
+    // On phones: copy this page's address so it can be opened on a computer.
+    $('#copyAppLinkBtn')?.addEventListener('click', async () => {
+      const url = location.href.split('#')[0].split('?')[0];
+      try {
+        if (navigator.share) { await navigator.share({ title: CONFIG.appName, text: 'Open this on your computer to get the desktop app', url }); return; }
+        await navigator.clipboard.writeText(url); this.notify('success', 'Link copied — open it on your computer');
+      } catch (e) { if (e?.name !== 'AbortError') this.notify('info', url); }
+    });
+  }
   openExport() {
     const $em = $('#exportModal'); if ($em) $em.classList.add('open');
     const $et = $('#exportTitle'); if ($et) $et.textContent = `Export "${docs.current?.title || 'Document'}"`;
@@ -1819,7 +1837,7 @@ img{max-width:100%}</style></head><body><h1>${escapeHtml(docs.current.title)}</h
   }
   exportAllJson() { downloadFile('typewriter-web-export.json', JSON.stringify(docs.exportAll(), null, 2), 'application/json'); this.notify('success','Exported all documents'); }
   exportAllText() {
-    let txt = `Typewriter Web Export - ${new Date().toLocaleString()}\n` + '='.repeat(60) + '\n\n';
+    let txt = `${CONFIG.appName} Export - ${new Date().toLocaleString()}\n` + '='.repeat(60) + '\n\n';
     docs.docs.forEach(d => { txt += `\n# ${d.title}\n(${d.wordCount} words · modified ${formatDate(d.modified)})\n\n${htmlToText(d.content)}\n\n` + '-'.repeat(60) + '\n'; });
     downloadFile('typewriter-web-all.txt', txt, 'text/plain');
     this.notify('success','Exported all as text');

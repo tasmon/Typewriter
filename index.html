@@ -10,6 +10,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Typewriter Web" />
   <title>Typewriter Web</title>
+  <script>
+    // Desktop (Electron) build: show the plain "Typewriter" name and desktop-only UI.
+    if (/\bElectron\//.test(navigator.userAgent)) { document.documentElement.classList.add('is-desktop'); document.title = 'Typewriter'; }
+    // Phones/tablets (incl. iPadOS, which reports itself as a Mac): desktop downloads don't apply.
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mobile');
+  </script>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="any" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -76,6 +82,12 @@
       <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
     </defs>
   </svg>
@@ -84,7 +96,7 @@
   <div class="splash" id="splash">
     <div class="splash-content">
       <div class="splash-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
-      <div class="splash-title">Typewriter Web</div>
+      <div class="splash-title">Typewriter<span class="web-only"> Web</span></div>
       <div class="splash-loader"></div>
     </div>
   </div>
@@ -234,7 +246,7 @@
       </div>
       <div class="status-right">
         <span class="status-pill" title="Current page"><span id="statusPageInfo">1 of 1</span></span>
-        <span class="status-version">v<span id="appVersion">1.5.0</span></span>
+        <span class="status-version">v<span id="appVersion">1.6.0</span></span>
       </div>
     </footer>
 
@@ -291,12 +303,33 @@
           <h4><svg class="i" aria-hidden="true"><use href="#i-info"/></svg> About</h4>
           <div class="about-block">
             <div class="about-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
-            <div class="about-name">Typewriter Web</div>
-            <div class="about-version">Version <span id="appVersionS">1.5.0</span></div>
+            <div class="about-name">Typewriter<span class="web-only"> Web</span></div>
+            <div class="about-version">Version <span id="appVersionS">1.6.0</span></div>
             <div class="about-dev">Developed by <strong>Tasmon Islam</strong></div>
             <div class="about-email"><a href="mailto:tasmon@outlook.com">tasmon@outlook.com</a></div>
-            <div class="about-desc">A modern typewriter-themed PWA with rich text, images, tables, and real pagination. 100% private.</div>
-            <div class="about-desc">Help keep Typewriter Web running. Your donation supports hosting and ongoing maintenance. <a href="https://www.linkcore.xyz/make-a-donation" target="_blank" rel="noopener noreferrer">Make a donation</a>.</div>
+            <div class="about-desc">A modern typewriter-themed writing app with rich text, images, tables, and real pagination. 100% private.</div>
+            <div class="about-downloads web-only">
+              <div class="about-sub">Get the desktop app</div>
+              <div class="dl-mobile">
+                <svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>
+                <p>The desktop app is for Windows, macOS and Linux. Open this page in a browser on your computer to download it.</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyAppLinkBtn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Share link</button>
+              </div>
+              <div class="dl-grid">
+                <a class="dl-btn" data-os="windows" href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-Setup-Windows-x64.exe" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg><span class="dl-name">Windows</span><span class="dl-meta">Installer</span></a>
+                <a class="dl-btn" data-os="mac" href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-macOS-arm64.dmg" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-command"/></svg><span class="dl-name">macOS</span><span class="dl-meta">Apple Silicon</span></a>
+                <a class="dl-btn" data-os="linux" href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-Linux-x86_64.AppImage" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span class="dl-name">Linux</span><span class="dl-meta">AppImage</span></a>
+              </div>
+              <div class="dl-more">
+                <a href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-Portable-Windows-x64.exe" rel="noopener">Windows portable</a> ·
+                <a href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-macOS-x64.dmg" rel="noopener">macOS Intel</a> ·
+                <a href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-Linux-amd64.deb" rel="noopener">Linux .deb</a> ·
+                <a href="https://github.com/tasmon/Typewriter/releases/latest" target="_blank" rel="noopener noreferrer">All downloads</a>
+              </div>
+            </div>
+            <div class="about-desc desktop-only">You're using the desktop app. <a href="https://github.com/tasmon/Typewriter/releases/latest" target="_blank" rel="noopener noreferrer">Check for updates</a></div>
+            <a class="btn btn-secondary btn-full about-github" href="https://github.com/tasmon/Typewriter" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+            <div class="about-desc">Help keep Typewriter<span class="web-only"> Web</span> running. Your donation supports hosting and ongoing maintenance. <a href="https://www.linkcore.xyz/make-a-donation" target="_blank" rel="noopener noreferrer">Make a donation</a>.</div>
           </div>
         </div>
         <div class="settings-section">
@@ -355,9 +388,9 @@
               <tr><td><kbd>Esc</kbd></td><td>Close modals / exit focus</td></tr>
             </table>
           </section>
-          <section class="help-section">
+          <section class="help-section web-only">
             <h4>Installing as an App</h4>
-            <p>On desktop and mobile browsers that support it, you can install Typewriter Web as an app for offline use — look for an install prompt or your browser's "Install app" option.</p>
+            <p>Download the desktop app for Windows, macOS, or Linux from Settings → About. On browsers that support it, you can also install Typewriter Web as an app for offline use — look for an install prompt or your browser's "Install app" option.</p>
           </section>
           <section class="help-section">
             <h4>Privacy</h4>
