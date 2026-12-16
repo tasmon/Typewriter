@@ -1,12 +1,18 @@
 // Electron shell for Typewriter (desktop build of Typewriter Web).
 // Loads the same static app the PWA uses, in a native window.
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { app, BrowserWindow, Menu, shell, session } = require('electron');
 const path = require('path');
 
 const isMac = process.platform === 'darwin';
 let win;
 
-function createWindow() {
+async function createWindow() {
+  // The web build's service worker must never run here: under file:// it
+  // intercepts the page load and leaves a blank window (1.5.0/1.6.0 bug).
+  // Clearing it (and its cache) repairs existing installs; documents are in
+  // localStorage and are not touched.
+  try { await session.defaultSession.clearStorageData({ storages: ['serviceworkers', 'cachestorage'] }); } catch (e) { console.error(e); }
+
   win = new BrowserWindow({
     width: 1280,
     height: 860,
@@ -27,6 +33,9 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, '..', 'index.html'));
   win.once('ready-to-show', () => win.show());
+  // Never leave an invisible window if the first paint is slow.
+  setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); }, 4000);
+  win.webContents.on('did-fail-load', (_e, code, desc, url) => console.error('Load failed:', code, desc, url));
 
   // Open external links (donation page, mailto:, etc.) in the user's browser,
   // never inside the app window.
