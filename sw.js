@@ -1,5 +1,5 @@
-/* Typewriter Web Service Worker v1.6.0 */
-const CACHE_NAME = 'typewriter-web-v1.6.0';
+/* Typewriter Web Service Worker v1.6.1 */
+const CACHE_NAME = 'typewriter-web-v1.6.1';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js',
   './manifest.json', './icon.png'
@@ -24,6 +24,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
@@ -33,7 +34,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(async () => (await caches.match('./index.html')) || (await caches.match('./')) || Response.error())
     );
     return;
   }

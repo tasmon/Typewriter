@@ -9,9 +9,12 @@
 
 // True inside the Electron desktop app (see electron/main.js).
 const IS_DESKTOP = /\bElectron\//.test(navigator.userAgent);
+// Phones and tablets (iPadOS reports itself as a Mac with touch). The app is
+// desktop-only; index.html shows an "open on your computer" screen instead.
+const IS_MOBILE = document.documentElement.classList.contains('is-mobile');
 
 const CONFIG = {
-  version: '1.6.0',
+  version: '1.6.1',
   appName: IS_DESKTOP ? 'Typewriter' : 'Typewriter Web',
   developer: 'Tasmon Islam',
   email: 'tasmon@outlook.com'
@@ -1771,14 +1774,6 @@ class UI {
     const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
     const os = /win/.test(ua) ? 'windows' : /mac|iphone|ipad/.test(ua) ? 'mac' : /linux|x11/.test(ua) && !/android/.test(navigator.userAgent.toLowerCase()) ? 'linux' : '';
     if (os) document.querySelector(`.dl-btn[data-os="${os}"]`)?.classList.add('recommended');
-    // On phones: copy this page's address so it can be opened on a computer.
-    $('#copyAppLinkBtn')?.addEventListener('click', async () => {
-      const url = location.href.split('#')[0].split('?')[0];
-      try {
-        if (navigator.share) { await navigator.share({ title: CONFIG.appName, text: 'Open this on your computer to get the desktop app', url }); return; }
-        await navigator.clipboard.writeText(url); this.notify('success', 'Link copied — open it on your computer');
-      } catch (e) { if (e?.name !== 'AbortError') this.notify('info', url); }
-    });
   }
   openExport() {
     const $em = $('#exportModal'); if ($em) $em.classList.add('open');
@@ -2007,7 +2002,10 @@ function boot() {
   }
 }
 
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && IS_DESKTOP) {
+  // Desktop app: make sure no leftover service worker is registered.
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+} else if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
       .then(reg => setInterval(() => reg.update(), 60*60*1000))
@@ -2017,7 +2015,22 @@ if ('serviceWorker' in navigator) {
 
 function initAudioOnce() { if (audio) { audio.init(); audio.resume(); } document.removeEventListener('click', initAudioOnce); document.removeEventListener('keydown', initAudioOnce); }
 
+// Phones/tablets: the editor doesn't start; the "open on your computer"
+// screen offers to share the page's link instead.
+function setupMobileBlock() {
+  const btn = document.getElementById('mobileShareBtn'); if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const url = location.href.split('#')[0].split('?')[0];
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Typewriter Web', text: 'Open this on my computer', url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.lastChild.textContent = ' Link copied';
+    } catch (e) { if (e?.name !== 'AbortError') prompt('Copy this link:', url); }
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  if (IS_MOBILE) { setupMobileBlock(); return; }
   boot();
   document.addEventListener('click', initAudioOnce);
   document.addEventListener('keydown', initAudioOnce);

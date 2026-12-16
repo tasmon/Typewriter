@@ -690,6 +690,28 @@ button, input, select, textarea { font-family: inherit; }
 .is-desktop .desktop-only { display: block !important; }
 .is-desktop .web-only { display: none !important; }
 
+/* PHONES & TABLETS — the app is blocked; only the notice is shown */
+.mobile-block { display: none; }
+.is-mobile .splash, .is-mobile .app-container { display: none !important; }
+.is-mobile body { overflow: auto; }
+.is-mobile .mobile-block {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; min-height: 100dvh; padding: 24px 20px;
+  background: radial-gradient(800px 500px at 50% 0%, var(--accent-soft), transparent 60%), var(--bg);
+}
+.mobile-block-card { width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mobile-block-logo {
+  width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(140deg, var(--accent-2), var(--accent)); box-shadow: 0 16px 40px var(--accent-ring); margin-bottom: 6px;
+}
+.mobile-block-logo .i { width: 36px; height: 36px; stroke-width: 1.6; }
+.mobile-block h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.25; }
+.mobile-block p { font-size: 14.5px; line-height: 1.6; color: var(--text-dim); }
+.mobile-block .btn { width: 100%; height: 46px; font-size: 14px; margin-top: 4px; }
+.mobile-block-note { font-size: 12.5px !important; }
+.mobile-block-gh { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-fg); font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 4px; }
+.mobile-block-gh .i { width: 16px; height: 16px; }
+
 /* Desktop downloads + GitHub link in About */
 .about-downloads { margin: 18px 0 4px; text-align: left; }
 .about-sub { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); margin-bottom: 8px; }
@@ -709,16 +731,6 @@ button, input, select, textarea { font-family: inherit; }
 .dl-more { margin-top: 8px; font-size: 11.5px; color: var(--text-dim); text-align: center; line-height: 1.7; }
 .dl-more a { color: var(--accent-fg); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .dl-more a:hover { text-decoration: underline; }
-/* Phones/tablets: replace download buttons with "open on your computer" */
-.dl-mobile { display: none; }
-.is-mobile .dl-mobile {
-  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
-  padding: 16px 14px; border-radius: var(--radius);
-  border: 1px dashed var(--border-strong); background: var(--input-bg);
-}
-.is-mobile .dl-mobile > .i { width: 28px; height: 28px; color: var(--accent-fg); }
-.is-mobile .dl-mobile p { font-size: 12.5px; line-height: 1.55; color: var(--text); }
-.is-mobile .dl-grid, .is-mobile .dl-more { display: none; }
 .about-github { margin-top: 14px; justify-content: center !important; text-decoration: none; }
 .is-desktop .about-desc.desktop-only { margin-top: 12px; }
 .about-desc { font-size: 12.5px; color: var(--text-dim); line-height: 1.55; padding: 0 6px; margin-top: 8px; }

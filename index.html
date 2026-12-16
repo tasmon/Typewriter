@@ -92,6 +92,18 @@
     </defs>
   </svg>
 
+  <!-- PHONES & TABLETS: the app is desktop-only (html.is-mobile is set in <head>) -->
+  <div class="mobile-block" id="mobileBlock" role="alertdialog" aria-labelledby="mobileBlockTitle">
+    <div class="mobile-block-card">
+      <div class="mobile-block-logo"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></div>
+      <h1 id="mobileBlockTitle">Open Typewriter on your computer</h1>
+      <p>Typewriter Web is made for desktop browsers. Open this page in Chrome, Edge, Firefox or Safari on your computer to start writing.</p>
+      <button type="button" class="btn btn-primary" id="mobileShareBtn"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg> Send this link to your computer</button>
+      <p class="mobile-block-note">Prefer an app? Windows, macOS and Linux versions are available from the same page.</p>
+      <a class="mobile-block-gh" href="https://github.com/tasmon/Typewriter" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> tasmon/Typewriter on GitHub</a>
+    </div>
+  </div>
+
   <!-- Splash -->
   <div class="splash" id="splash">
     <div class="splash-content">
@@ -246,7 +258,7 @@
       </div>
       <div class="status-right">
         <span class="status-pill" title="Current page"><span id="statusPageInfo">1 of 1</span></span>
-        <span class="status-version">v<span id="appVersion">1.6.0</span></span>
+        <span class="status-version">v<span id="appVersion">1.6.1</span></span>
       </div>
     </footer>
 
@@ -304,17 +316,12 @@
           <div class="about-block">
             <div class="about-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
             <div class="about-name">Typewriter<span class="web-only"> Web</span></div>
-            <div class="about-version">Version <span id="appVersionS">1.6.0</span></div>
+            <div class="about-version">Version <span id="appVersionS">1.6.1</span></div>
             <div class="about-dev">Developed by <strong>Tasmon Islam</strong></div>
             <div class="about-email"><a href="mailto:tasmon@outlook.com">tasmon@outlook.com</a></div>
             <div class="about-desc">A modern typewriter-themed writing app with rich text, images, tables, and real pagination. 100% private.</div>
             <div class="about-downloads web-only">
               <div class="about-sub">Get the desktop app</div>
-              <div class="dl-mobile">
-                <svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>
-                <p>The desktop app is for Windows, macOS and Linux. Open this page in a browser on your computer to download it.</p>
-                <button type="button" class="btn btn-secondary btn-sm" id="copyAppLinkBtn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Share link</button>
-              </div>
               <div class="dl-grid">
                 <a class="dl-btn" data-os="windows" href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-Setup-Windows-x64.exe" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg><span class="dl-name">Windows</span><span class="dl-meta">Installer</span></a>
                 <a class="dl-btn" data-os="mac" href="https://github.com/tasmon/Typewriter/releases/latest/download/Typewriter-macOS-arm64.dmg" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-command"/></svg><span class="dl-name">macOS</span><span class="dl-meta">Apple Silicon</span></a>
@@ -565,7 +572,14 @@
 
   <script src="app.js"></script>
 
-  <script data-goatcounter="https://typewriterweb.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  <script>
+    // Analytics: web only (not in the desktop app).
+    if (/^https?:$/.test(location.protocol) && !document.documentElement.classList.contains('is-desktop')) {
+      var gc = document.createElement('script');
+      gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+      gc.setAttribute('data-goatcounter', 'https://typewriterweb.goatcounter.com/count');
+      document.body.appendChild(gc);
+    }
+  </script>
 </body>
 </html>

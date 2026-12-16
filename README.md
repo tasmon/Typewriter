@@ -2,7 +2,7 @@
 
 A typewriter-themed Progressive Web App for distraction-free writing — rich text formatting, images, tables, real pagination, and Word/PDF/Markdown export. 100% client-side: no accounts, no server, no tracking.
 
-![Version](https://img.shields.io/badge/Version-1.6.0-brown)
+![Version](https://img.shields.io/badge/Version-1.6.1-brown)
 ![PWA](https://img.shields.io/badge/PWA-installable-success)
 ![Privacy](https://img.shields.io/badge/privacy-zero%20tracking-blue)
 

@@ -1,7 +1,7 @@
 {
   "name": "typewriter-web",
   "productName": "Typewriter",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "A modern typewriter-themed writing app with rich text, images, tables, and real pagination.",
   "author": "Tasmon Islam <tasmon@outlook.com>",
   "license": "SEE LICENSE IN LICENSE",
